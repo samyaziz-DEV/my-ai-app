@@ -3,47 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مساعد البرمجة والأفكار</title>
+  <title>مساعد البرمجة والأفكار | Samy Aziz</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#060913">
   <style>
     :root, [data-theme="dark"] {
-      --bg-base: #070b14;
-      --orb-1: rgba(59, 130, 246, 0.45);
-      --orb-2: rgba(139, 92, 246, 0.4);
-      --orb-3: rgba(16, 185, 129, 0.35);
-      --glass-bg: rgba(20, 27, 45, 0.48);
-      --glass-bg-strong: rgba(17, 24, 39, 0.65);
-      --glass-border: rgba(255, 255, 255, 0.14);
+      --bg-base: #050811;
+      --orb-1: rgba(59, 130, 246, 0.42);
+      --orb-2: rgba(139, 92, 246, 0.38);
+      --orb-3: rgba(6, 182, 212, 0.32);
+      --glass-bg: rgba(15, 23, 42, 0.46);
+      --glass-bg-strong: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
       --glass-highlight: rgba(255, 255, 255, 0.08);
-      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+      --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #3b82f6;
+      --accent-2: #8b5cf6;
       --accent-glow: rgba(59, 130, 246, 0.45);
-      --user-bubble: rgba(59, 130, 246, 0.25);
-      --user-border: rgba(96, 165, 250, 0.35);
-      --code-bg: rgba(3, 7, 18, 0.78);
+      --user-bubble: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.25));
+      --user-border: rgba(129, 140, 248, 0.4);
+      --code-bg: rgba(2, 6, 23, 0.85);
       --danger: #f87171;
     }
 
     [data-theme="light"] {
       --bg-base: #eef2ff;
-      --orb-1: rgba(96, 165, 250, 0.55);
-      --orb-2: rgba(196, 181, 253, 0.6);
-      --orb-3: rgba(110, 231, 183, 0.5);
-      --glass-bg: rgba(255, 255, 255, 0.48);
-      --glass-bg-strong: rgba(255, 255, 255, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.75);
-      --glass-highlight: rgba(255, 255, 255, 0.9);
-      --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+      --orb-1: rgba(96, 165, 250, 0.52);
+      --orb-2: rgba(196, 181, 253, 0.58);
+      --orb-3: rgba(103, 232, 249, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.5);
+      --glass-bg-strong: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-highlight: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 10px 36px 0 rgba(31, 38, 135, 0.12);
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent: #2563eb;
+      --accent-2: #7c3aed;
       --accent-glow: rgba(37, 99, 235, 0.28);
-      --user-bubble: rgba(37, 99, 235, 0.14);
-      --user-border: rgba(37, 99, 235, 0.28);
-      --code-bg: rgba(15, 23, 42, 0.92);
+      --user-bubble: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(124, 58, 237, 0.12));
+      --user-border: rgba(37, 99, 235, 0.3);
+      --code-bg: rgba(15, 23, 42, 0.94);
       --danger: #ef4444;
     }
 
@@ -59,38 +61,37 @@
       position: relative;
     }
 
-    /* خلفية الكرات الضوئية السائلة (Liquid Orbs) */
+    /* خلفية الكرات الضوئية السائلة */
     .liquid-bg {
       position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
     }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.85;
-      animation: float 18s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.88;
+      animation: float 20s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 420px; height: 420px; background: var(--orb-1); top: -100px; right: -80px; }
-    .orb-2 { width: 480px; height: 480px; background: var(--orb-2); bottom: -140px; left: -100px; animation-delay: -6s; }
-    .orb-3 { width: 340px; height: 340px; background: var(--orb-3); top: 40%; left: 35%; animation-delay: -12s; }
+    .orb-1 { width: 440px; height: 440px; background: var(--orb-1); top: -110px; right: -90px; }
+    .orb-2 { width: 500px; height: 500px; background: var(--orb-2); bottom: -150px; left: -110px; animation-delay: -7s; }
+    .orb-3 { width: 360px; height: 360px; background: var(--orb-3); top: 38%; left: 32%; animation-delay: -13s; }
 
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(40px, -30px) scale(1.08); }
-      100% { transform: translate(-30px, 40px) scale(0.95); }
+      50% { transform: translate(45px, -35px) scale(1.1); }
+      100% { transform: translate(-35px, 45px) scale(0.94); }
     }
 
-    /* كلاسات الزجاج السائل */
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
     }
 
-    /* القائمة الجانبية (History) */
+    /* القائمة الجانبية */
     #sidebar {
-      width: 270px;
+      width: 276px;
       margin: 12px 12px 12px 0;
-      border-radius: 22px;
+      border-radius: 24px;
       display: flex;
       flex-direction: column;
       z-index: 20;
@@ -99,26 +100,32 @@
     .sidebar-header { padding: 16px; border-bottom: 1px solid var(--glass-border); }
     .new-chat-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--accent), #6366f1);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 11px 14px;
-      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 12px 14px;
+      border-radius: 15px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 20px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.35);
+      box-shadow: 0 6px 22px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.4);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .new-chat-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 25px var(--accent-glow); }
+    .new-chat-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px var(--accent-glow); }
 
     #history-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    #history-list::-webkit-scrollbar, #chat-box::-webkit-scrollbar { width: 6px; }
+    #history-list::-webkit-scrollbar-thumb, #chat-box::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25); border-radius: 10px;
+    }
+
     .history-item {
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 13px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -138,25 +145,49 @@
     .history-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; margin-left: 8px; }
     .delete-chat { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 13px; padding: 2px 6px; border-radius: 6px; opacity: 0; transition: 0.2s; }
     .history-item:hover .delete-chat { opacity: 1; }
-    .delete-chat:hover { color: var(--danger); background: rgba(239,68,68,0.12); }
+    .delete-chat:hover { color: var(--danger); background: rgba(239,68,68,0.14); }
 
-    .sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--glass-border); }
-    .settings-btn {
-      width: 100%;
+    .sidebar-footer { padding: 12px 14px 14px; border-top: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 8px; }
+    .io-row { display: flex; gap: 8px; }
+    .footer-btn {
+      flex: 1;
       background: var(--glass-highlight);
       color: var(--text-main);
       border: 1px solid var(--glass-border);
-      padding: 10px;
+      padding: 9px 10px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
       transition: 0.2s;
     }
-    .settings-btn:hover { background: var(--glass-bg-strong); }
+    .footer-btn:hover { background: var(--glass-bg-strong); transform: translateY(-1px); }
+
+    /* توقيع Powered by Samy Aziz */
+    .brand-signature {
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      padding-top: 6px;
+      direction: ltr;
+    }
+    .brand-signature span {
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee, #60a5fa);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 250% center; }
+    }
 
     /* المساحة الرئيسية */
     #main { flex: 1; display: flex; flex-direction: column; height: 100vh; position: relative; z-index: 10; min-width: 0; }
@@ -172,45 +203,48 @@
     .header-left, .header-right { display: flex; align-items: center; gap: 10px; }
     #menu-btn { display: none; background: none; border: none; color: var(--text-main); font-size: 20px; cursor: pointer; }
     header h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.2px; }
-    .model-badge {
-      font-size: 11px; background: var(--glass-highlight); border: 1px solid var(--glass-border);
-      padding: 4px 10px; border-radius: 20px; color: var(--text-muted);
-    }
     #theme-btn {
       background: var(--glass-highlight);
       border: 1px solid var(--glass-border);
       color: var(--text-main);
-      width: 36px; height: 36px;
-      border-radius: 12px;
+      width: 38px; height: 38px;
+      border-radius: 13px;
       cursor: pointer;
       font-size: 16px;
       display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.25s, background 0.2s;
     }
-    #theme-btn:hover { transform: scale(1.06); background: var(--glass-bg-strong); }
+    #theme-btn:hover { transform: rotate(15deg) scale(1.06); background: var(--glass-bg-strong); }
 
     #chat-box { flex: 1; overflow-y: auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 18px; }
-    .msg-wrapper { display: flex; width: 100%; max-width: 820px; margin: 0 auto; gap: 12px; align-items: flex-start; }
+    .msg-wrapper {
+      display: flex; width: 100%; max-width: 820px; margin: 0 auto; gap: 12px; align-items: flex-start;
+      animation: msgIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .avatar {
-      width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0;
+      width: 35px; height: 35px; border-radius: 12px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 15px;
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
-    .avatar.user { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; }
+    .avatar.user { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; }
     .avatar.ai { background: linear-gradient(135deg, #10b981, #06b6d4); color: #fff; }
 
     .msg {
-      padding: 13px 17px;
-      border-radius: 18px;
-      line-height: 1.7;
+      padding: 13px 18px;
+      border-radius: 19px;
+      line-height: 1.75;
       font-size: 14.5px;
-      max-width: calc(100% - 46px);
+      max-width: calc(100% - 48px);
       word-wrap: break-word;
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      box-shadow: 0 4px 18px rgba(0,0,0,0.08), inset 0 1px 0 var(--glass-highlight);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08), inset 0 1px 0 var(--glass-highlight);
     }
     .msg.user {
       background: var(--user-bubble);
@@ -223,11 +257,40 @@
       border-top-left-radius: 6px;
     }
 
+    /* مؤشر الكتابة المتوهج */
+    .typing-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 15px;
+      background: var(--accent);
+      margin-right: 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+      animation: blink 0.75s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* نقاط التفكير */
+    .thinking-dots { display: inline-flex; gap: 5px; padding: 4px 2px; }
+    .thinking-dots span {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      animation: bounce 1.3s infinite ease-in-out;
+    }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
     /* تنسيق الأكواد */
     pre {
       background: var(--code-bg);
       color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
       border-radius: 14px;
       padding: 14px;
       overflow-x: auto;
@@ -244,24 +307,42 @@
     .copy-btn {
       position: absolute; top: 8px; right: 8px;
       background: rgba(255,255,255,0.1); color: #e2e8f0;
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
       padding: 4px 10px; font-size: 11px; cursor: pointer;
     }
     .copy-btn:hover { background: var(--accent); color: #fff; }
 
     /* شاشة الترحيب */
     .welcome-screen {
-      margin: auto; text-align: center; max-width: 480px; padding: 32px 24px;
-      border-radius: 26px;
+      margin: auto; text-align: center; max-width: 500px; padding: 36px 26px;
+      border-radius: 28px;
     }
-    .welcome-screen h2 { margin: 0 0 10px 0; font-size: 24px; }
-    .welcome-screen p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+    .welcome-screen h2 { margin: 0 0 10px 0; font-size: 25px; }
+    .welcome-screen p { margin: 0 0 18px 0; color: var(--text-muted); font-size: 14.5px; }
+    .welcome-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: var(--glass-highlight);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      direction: ltr;
+    }
+    .welcome-badge span {
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee, #60a5fa);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
 
-    /* صندوق الكتابة الزجاجي */
+    /* صندوق الكتابة */
     #input-container { padding: 8px 16px 16px; max-width: 850px; width: 100%; margin: 0 auto; }
     #input-area {
       display: flex; align-items: flex-end; gap: 10px;
-      border-radius: 20px; padding: 10px 14px;
+      border-radius: 22px; padding: 10px 14px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     #input-area:focus-within {
@@ -275,11 +356,11 @@
     }
     textarea::placeholder { color: var(--text-muted); }
     #send-btn {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      width: 38px; height: 38px; border-radius: 13px; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      width: 40px; height: 40px; border-radius: 14px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; font-size: 16px;
-      flex-shrink: 0; box-shadow: 0 4px 14px var(--accent-glow);
+      flex-shrink: 0; box-shadow: 0 4px 16px var(--accent-glow);
       transition: transform 0.2s;
     }
     #send-btn:hover { transform: scale(1.06); }
@@ -291,9 +372,7 @@
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
       backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; z-index: 50;
     }
-    .modal-content {
-      padding: 24px; border-radius: 22px; width: 100%; max-width: 380px;
-    }
+    .modal-content { padding: 24px; border-radius: 24px; width: 100%; max-width: 380px; }
     .modal-content input {
       width: 100%; padding: 11px 14px; margin: 14px 0 18px;
       border-radius: 12px; border: 1px solid var(--glass-border);
@@ -301,16 +380,14 @@
     }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
     .btn-sec { background: var(--glass-highlight); color: var(--text-main); border: 1px solid var(--glass-border); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
-    .btn-pri { background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; border: none; padding: 8px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .btn-pri { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; padding: 8px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; }
 
-    /* للموبايل */
-    #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); backdrop-filter: blur(4px); z-index: 15; }
+    #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.38); backdrop-filter: blur(4px); z-index: 15; }
     @media (max-width: 768px) {
       #sidebar { position: fixed; top: 0; bottom: 0; right: 0; margin: 8px; transform: translateX(110%); }
       #sidebar.open { transform: translateX(0); }
       #overlay.show { display: block; }
       #menu-btn { display: block; }
-      .model-badge { display: none; }
     }
   </style>
 </head>
@@ -330,7 +407,13 @@
   </div>
   <div id="history-list"></div>
   <div class="sidebar-footer">
-    <button class="settings-btn" onclick="openSettings()">⚙️ إعدادات المفتاح (API)</button>
+    <div class="io-row">
+      <button class="footer-btn" onclick="exportChats()" title="تصدير المحادثات">⬇️ Export</button>
+      <button class="footer-btn" onclick="document.getElementById('import-file').click()" title="استيراد المحادثات">⬆️ Import</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importChats(event)">
+    </div>
+    <button class="footer-btn" onclick="openSettings()">⚙️ إعدادات المفتاح (API)</button>
+    <div class="brand-signature">Powered by <span>Samy Aziz</span></div>
   </div>
 </aside>
 
@@ -341,7 +424,6 @@
       <h1>✨ مساعد البرمجة والأفكار</h1>
     </div>
     <div class="header-right">
-      <span class="model-badge">gemini-3.5-flash-lite</span>
       <button id="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">☀️</button>
     </div>
   </header>
@@ -353,7 +435,7 @@
       <textarea id="user-input" rows="1" placeholder="اكتب فكرتك أو الكود بتاعك... (Enter للإرسال)"></textarea>
       <button id="send-btn" onclick="sendMessage()" title="إرسال">➤</button>
     </div>
-    <div class="hint">اضغط Enter للإرسال • Shift + Enter لسطر جديد</div>
+    <div class="hint">Enter للإرسال • Shift + Enter لسطر جديد</div>
   </div>
 </main>
 
@@ -379,7 +461,7 @@
   const historyList = document.getElementById('history-list');
   const themeBtn = document.getElementById('theme-btn');
 
-  // إدارة الدارك واللايت مود
+  // الدارك واللايت مود
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
@@ -395,11 +477,8 @@
   let chats = JSON.parse(localStorage.getItem('ai_chats_v2') || '[]');
   let activeChatId = localStorage.getItem('ai_active_chat') || null;
 
-  if (chats.length === 0) {
-    createNewChat(false);
-  } else if (!chats.find(c => c.id === activeChatId)) {
-    activeChatId = chats[0].id;
-  }
+  if (chats.length === 0) createNewChat(false);
+  else if (!chats.find(c => c.id === activeChatId)) activeChatId = chats[0].id;
 
   function saveState() {
     localStorage.setItem('ai_chats_v2', JSON.stringify(chats));
@@ -439,6 +518,43 @@
     renderSidebar();
     renderChat();
     if (window.innerWidth <= 768) toggleSidebar(false);
+  }
+
+  // تصدير المحادثات (Export)
+  function exportChats() {
+    const dataStr = JSON.stringify(chats, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ai-chats-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // استيراد المحادثات (Import)
+  function importChats(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (!Array.isArray(imported)) throw new Error('تنسيق الملف غير صحيح');
+        const existingIds = new Set(chats.map(c => c.id));
+        const newOnes = imported.filter(c => c && c.id && Array.isArray(c.messages) && !existingIds.has(c.id));
+        chats = [...newOnes, ...chats];
+        if (chats.length > 0) activeChatId = chats[0].id;
+        saveState();
+        renderSidebar();
+        renderChat();
+        alert(`تم استيراد ${newOnes.length} محادثة بنجاح!`);
+      } catch (err) {
+        alert('فشل الاستيراد: ' + err.message);
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
   }
 
   function renderSidebar() {
@@ -486,6 +602,7 @@
         <div class="welcome-screen glass">
           <h2>أهلاً بك يا هندسة 👋</h2>
           <p>شغال على مشروع إيه النهاردة؟ اسألني في الكود، أو نحلل فكرة جديدة سوا.</p>
+          <div class="welcome-badge">Powered by <span>Samy Aziz</span></div>
         </div>
       `;
       return;
@@ -493,16 +610,39 @@
     chat.messages.forEach(msg => addBubble(msg.role === 'user' ? 'user' : 'ai', msg.parts[0].text));
   }
 
-  function addBubble(type, text) {
+  function addBubble(type, text, isRawHtml = false) {
     const wrapper = document.createElement('div');
     wrapper.className = `msg-wrapper ${type}`;
+    const content = isRawHtml ? text : (type === 'user' ? escapeHtml(text).replace(/\n/g, '<br>') : formatMessage(text));
     wrapper.innerHTML = `
       <div class="avatar ${type}">${type === 'user' ? '👤' : '🤖'}</div>
-      <div class="msg ${type}">${type === 'user' ? escapeHtml(text).replace(/\n/g, '<br>') : formatMessage(text)}</div>
+      <div class="msg ${type}">${content}</div>
     `;
     chatBox.appendChild(wrapper);
     chatBox.scrollTop = chatBox.scrollHeight;
     return wrapper;
+  }
+
+  // تأثير الكتابة التدريجي (Typewriter Effect)
+  function typeWriterEffect(msgEl, fullText) {
+    return new Promise((resolve) => {
+      let i = 0;
+      const step = fullText.length > 500 ? 6 : 3;
+      const speed = 14;
+      const timer = setInterval(() => {
+        i += step;
+        if (i >= fullText.length) {
+          clearInterval(timer);
+          msgEl.innerHTML = formatMessage(fullText);
+          chatBox.scrollTop = chatBox.scrollHeight;
+          resolve();
+        } else {
+          const partial = escapeHtml(fullText.slice(0, i)).replace(/\n/g, '<br>');
+          msgEl.innerHTML = partial + '<span class="typing-cursor"></span>';
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+      }, speed);
+    });
   }
 
   userInput.addEventListener('keydown', (e) => {
@@ -538,9 +678,11 @@
     addBubble('user', text);
     saveState();
 
-    const loadingEl = addBubble('ai', 'جاري التفكير...');
-try {
-      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL_NAME + ':generateContent?key=' + apiKey, {
+    const loadingEl = addBubble('ai', '<div class="thinking-dots"><span></span><span></span><span></span></div>', true);
+    const aiMsgBox = loadingEl.querySelector('.msg');
+
+    try {
+      const res = await fetch('[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' + MODEL_NAME + ':generateContent?key=' + apiKey, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -549,16 +691,14 @@ try {
         })
       });
       const data = await res.json();
-      loadingEl.remove();
 
       if (data.error) throw new Error(data.error.message);
       const reply = data.candidates[0].content.parts[0].text;
       chat.messages.push({ role: 'model', parts: [{ text: reply }] });
       saveState();
-      addBubble('ai', reply);
+      await typeWriterEffect(aiMsgBox, reply);
     } catch (err) {
-      loadingEl.remove();
-      addBubble('ai', 'حصل خطأ: ' + err.message);
+      aiMsgBox.innerHTML = escapeHtml('حصل خطأ: ' + err.message);
       chat.messages.pop();
       saveState();
     }
