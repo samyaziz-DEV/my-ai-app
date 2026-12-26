@@ -539,9 +539,13 @@
   }
 
   let chats = JSON.parse(localStorage.getItem('ai_chats_v2') || '[]');
-  let activeChatId = localStorage.getItem('ai_active_chat') || null;
-  if (chats.length === 0) createNewChat(false);
-  else if (!chats.find(c => c.id === activeChatId)) activeChatId = chats[0].id;
+let activeChatId = null;
+const emptyChat = chats.find(c => c.messages.length === 0);
+if (emptyChat) {
+  activeChatId = emptyChat.id;
+} else {
+  createNewChat(false);
+}
 
   function saveState() {
     localStorage.setItem('ai_chats_v2', JSON.stringify(chats));
