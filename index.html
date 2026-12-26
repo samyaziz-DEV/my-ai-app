@@ -760,7 +760,7 @@
     const aiMsgBox = loadingEl.querySelector('.msg');
 
     try {
-      const res = await fetch('[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' + MODEL_NAME + ':generateContent?key=' + apiKey, {
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL_NAME + ':generateContent?key=' + apiKey, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
